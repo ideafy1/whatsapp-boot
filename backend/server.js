@@ -10,7 +10,7 @@ app.use(cors());
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: '*',
+    origin: process.env.FRONTEND_URL || '*',
     methods: ['GET', 'POST']
   }
 });
@@ -117,7 +117,7 @@ client.on('message_create', async (message) => {
 console.log('Initializing WhatsApp Client...');
 client.initialize();
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
   console.log(`Backend listening on port ${PORT}`);
 });

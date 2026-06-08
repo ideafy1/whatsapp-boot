@@ -3,7 +3,8 @@ import { io } from 'socket.io-client';
 import { Send, Check, CheckCheck, Loader2, Phone, Video, MoreVertical, ArrowLeft } from 'lucide-react';
 import './index.css';
 
-const socket = io('http://localhost:3001');
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+const socket = io(BACKEND_URL);
 
 function App() {
   const [status, setStatus] = useState('initializing'); // initializing, login, pairing, ready
